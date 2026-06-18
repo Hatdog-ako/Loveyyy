@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love Letter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #fff1f4,
+        #fce1e8
+    );
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+/* Container */
+
+.wrapper{
+    position:relative;
+}
+
+/* Envelope */
+
+.envelope{
+    position:relative;
+    width:380px;
+    height:260px;
+    cursor:pointer;
+    perspective:1500px;
+
+    animation:float 4s ease-in-out infinite;
+}
+
+/* Letter */
+
+.letter{
+    position:absolute;
+    left:50%;
+    bottom:15px;
+    transform:translateX(-50%);
+    width:330px;
+    height:210px;
+
+    background:white;
+    border-radius:15px;
+
+    padding:25px;
+    overflow:auto;
+
+    z-index:2;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.12);
+
+    transition:
+        all 1.2s cubic-bezier(.22,1,.36,1);
+}
+
+.title{
+    text-align:center;
+    font-family:Georgia,serif;
+    font-style:italic;
+    color:#4b3636;
+    font-size:30px;
+}
+
+.line{
+    width:120px;
+    height:2px;
+    background:#d6b28f;
+    margin:12px auto;
+}
+
+.name{
+    text-align:center;
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    color:#5a4141;
+    margin-bottom:15px;
+}
+
+.message{
+    font-size:14px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* Back */
+
+.back{
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        145deg,
+        #ffeef2,
+        #f7d4dc
+    );
+
+    border-radius:10px;
+    z-index:1;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.15);
+}
+
+/* Left Fold */
+
+.left-fold{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:50%;
+    height:100%;
+
+    background:linear-gradient(
+        135deg,
+        #f7cad4,
+        #ebb5c1
+    );
+
+    clip-path:polygon(
+        0 100%,
+        0 0,
+        100% 50%
+    );
+
+    z-index:4;
+}
+
+/* Right Fold */
+
+.right-fold{
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:50%;
+    height:100%;
+
+    background:linear-gradient(
+        225deg,
+        #f7cad4,
+        #ebb5c1
+    );
+
+    clip-path:polygon(
+        100% 100%,
+        100% 0,
+        0 50%
+    );
+
+    z-index:4;
+}
+
+/* Bottom Fold */
+
+.bottom-fold{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:72%;
+
+    background:linear-gradient(
+        to top,
+        #efbcc6,
+        #f8d4dc
+    );
+
+    clip-path:polygon(
+        0 100%,
+        50% 25%,
+        100% 100%
+    );
+
+    z-index:5;
+}
+
+/* Top Flap */
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:55%;
+
+    background:linear-gradient(
+        to bottom,
+        #ffe7ec,
+        #f3c4cf
+    );
+
+    clip-path:polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin:top center;
+
+    z-index:6;
+
+    box-shadow:
+        inset 0 -12px 20px rgba(0,0,0,.06);
+
+    transition:
+        transform 1s ease,
+        opacity .8s ease;
+}
+
+/* Wax Seal */
+
+.seal{
+    position:absolute;
+    left:50%;
+    top:115px;
+
+    transform:translateX(-50%);
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #ff8aa0,
+            #c94063
+        );
+
+    z-index:10;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,.15);
+
+    transition:.6s;
+}
+
+/* Open State */
+
+.wrapper.open .seal{
+    opacity:0;
+    transform:
+        translateX(-50%)
+        scale(.2);
+}
+
+.wrapper.open .flap{
+    transform:rotateX(180deg);
+    opacity:0;
+}
+
+.wrapper.open .left-fold,
+.wrapper.open .right-fold,
+.wrapper.open .bottom-fold,
+.wrapper.open .back{
+    opacity:0;
+    transition:all .8s ease;
+}
+
+.wrapper.open .letter{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    width:min(92vw,700px);
+    height:min(82vh,700px);
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.02);
+
+    z-index:100;
+}
+
+/* Shadow */
+
+.shadow{
+    position:absolute;
+    width:280px;
+    height:30px;
+
+    background:rgba(0,0,0,.15);
+
+    border-radius:50%;
+    filter:blur(18px);
+
+    left:50%;
+    top:290px;
+
+    transform:translateX(-50%);
+}
+
+/* Floating */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+/* Hint */
+
+.hint{
+    text-align:center;
+    margin-top:25px;
+    color:#7d646c;
+    transition:.4s;
+}
+
+.wrapper.open .hint{
+    opacity:0;
+}
+
+.wrapper.open .shadow{
+    opacity:0;
+}
+
+.wrapper.open .envelope{
+    animation:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrapper" id="wrapper">
+
+    <div class="envelope" onclick="openLetter()">
+
+        <div class="letter">
+
+            <div class="title">Apology Letter</div>
+
+            <div class="line"></div>
+
+            <div class="name">
+                Dearest Ishaaa
+            </div>
+
+            <div class="message">
+
+                I'm truly sorry for hurting you, loveyyy😓
+                
+                <br><br>
+
+I honestly didn't realize that I had raised my voice earlier. I got carried away in the game and reacted without thinking, but I know that doesn't change the fact that I hurt you.
+
+<br><br>
+
+When you told me how much it hurt because you never expected me to yell at you over a game, I realized how my actions made you feel. I'm really sorry for that.
+
+<br><br>
+
+I never meant to make you feel sad, unimportant, or like a game mattered more than you. It doesn't. You mean so much to me, and the last thing I would ever want is to hurt you.
+
+<br><br>
+
+Thank you for being honest with me about how you felt. I know saying sorry won't take the pain away right away, but I truly regret what happened and I'll be more careful with my words and reactions from now on.
+
+<br><br>
+
+I'm really sorry, loveyyy. 🥺❤️
+
+            </div>
+
+        </div>
+
+        <div class="back"></div>
+
+        <div class="left-fold"></div>
+        <div class="right-fold"></div>
+        <div class="bottom-fold"></div>
+
+        <div class="flap"></div>
+
+        <div class="seal"></div>
+
+    </div>
+
+    <div class="hint">
+        💌 Click the envelope
+    </div>
+
+    <div class="shadow"></div>
+
+</div>
+
+<script>
+
+function openLetter(){
+    document
+        .getElementById("wrapper")
+        .classList
+        .toggle("open");
+}
+
+</script>
+
+</body>
+</html>
